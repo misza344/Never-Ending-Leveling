@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090f17">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Never-Ending Leveling. Ostatni sygnał. Hack and slash 2D z widokiem z góry i mangowy prolog historii Leona Sowy, łowcy rangi E.">
+  <title>Never-Ending Leveling</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23090f17' d='M0 0h32v32H0z'/%3E%3Cpath fill='none' stroke='%23ffc672' stroke-width='3' d='M2 16h6l3-7 4 17 4-21 4 15 2-4h5'/%3E%3C/svg%3E">
+  <link rel="preload" href="assets/barlow.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/prolog-manga-01.webp" as="image">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="pixel-actors.js"></script>
+  <script defer src="art.js"></script>
+  <script defer src="combat-art.js"></script>
+  <script defer src="menu-art.js"></script>
+  <script defer src="input.js"></script>
+  <script defer src="ui.js"></script>
+  <script defer src="audio.js"></script>
+  <script defer src="game.js"></script>
+</head>
+<body data-mode="title">
+  <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="volume" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9a5 5 0 0 1 0 6m3-9a9 9 0 0 1 0 12"/></symbol>
+    <symbol id="silent" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9l6 6m0-6-6 6"/></symbol>
+    <symbol id="bars" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="3.5"/></symbol>
+    <symbol id="marker" viewBox="0 0 24 24"><path d="m12 2 8 10-8 10-8-10z"/><path d="m12 8 3 4-3 4-3-4z" fill="currentColor"/></symbol>
+    <symbol id="talk" viewBox="0 0 24 24"><path d="M3 4h18v13H10l-5 4v-4H3zM8 9h8m-8 4h5"/></symbol>
+    <symbol id="slashIcon" viewBox="0 0 24 24"><path d="m3 21 5-5m-4-4 8 8m-5-5 4-6L21 3l-5 10-6 4m5-9 3-2"/></symbol>
+    <symbol id="dashIcon" viewBox="0 0 24 24"><path d="m7 4 7 8-7 8m7-16 7 8-7 8M3 9h3m-3 6h3"/></symbol>
+    <symbol id="tutorialArrow" viewBox="0 0 24 24"><path d="M12 2v17m-7-7 7 7 7-7"/></symbol>
+  </svg>
+
+  <main>
+    <canvas id="game" aria-label="Podziemny korytarz za Bramą, widok z góry"></canvas>
+
+    <section id="title" class="screen" aria-labelledby="heading">
+      <div class="menuDeck">
+        <div class="menuMark">
+          <svg class="signalCrown" viewBox="0 0 190 38" aria-hidden="true">
+            <path d="M1 28h41c15 0 19-11 28-11m50 0c9 0 13 11 28 11h41M29 32h16c16 0 15-7 26-7m48 0c11 0 10 7 26 7h16"/>
+            <path class="signalWave" d="M80 4a22 22 0 0 0 0 32m30 0a22 22 0 0 0 0-32M84 9a15 15 0 0 0 0 22m22 0a15 15 0 0 0 0-22"/>
+            <path class="signalFlare" d="M95 1q1 17 9 19-8 2-9 17-1-15-9-17 8-2 9-19Z"/>
+          </svg>
+          <h1 id="heading"><span>Never-Ending</span> <span>Leveling</span></h1>
+          <svg class="menuOrnament" viewBox="0 0 500 56" aria-hidden="true">
+            <defs>
+              <g id="signalWing">
+                <path d="M0 12h148c33 0 43 17 63 17 10 0 16-6 19-12M47 17h84c23 0 42 8 50 14 14 11 31 15 49 5"/>
+                <path d="M95 6h65c32 0 41 18 54 16 12-2 6-13-1-8-4 3 0 7 6 5M156 22c13 5 18 15 9 15-8 0-7-10 2-8 10 3 22 18 39 18"/>
+                <path d="m63 9 6 3-6 3-6-3zm127 6 3-3 3 3-3 3z" fill="currentColor"/>
+              </g>
+            </defs>
+            <use href="#signalWing"/><use href="#signalWing" transform="translate(500 0) scale(-1 1)"/>
+            <path d="M232 5q0 25 18 48 18-23 18-48l-18 18zM200 9h17l4-6 5 13 4-7h7m26 0h7l4 7 5-13 4 6h17"/>
+            <path class="signalFlare" d="M250 1q1 26 11 29-10 3-11 14-1-11-11-14 10-3 11-29Z"/>
+          </svg>
+        </div>
+        <nav class="titleActions" aria-label="Menu główne">
+          <button class="titleChoice" id="newGame" data-action="start" type="button">
+            <span class="choiceText">Nowa gra</span>
+          </button>
+          <button class="titleChoice" id="loadGame" data-action="load" type="button" disabled aria-describedby="saveLocation">
+            <span class="choiceText">Wczytaj grę</span><small id="saveLocation">Brak zapisu</small>
+          </button>
+          <button class="titleChoice sound" id="soundTitle" data-action="mute" type="button" aria-label="Wycisz dźwięk">
+            <svg aria-hidden="true" hidden><use href="#volume"/></svg>
+            <span class="choiceText" id="soundLabel">Wycisz dźwięk</span>
+          </button>
+        </nav>
+        <p class="saveNotice" id="saveNotice" role="status" hidden></p>
+        <p class="menuDevice" id="menuHint"></p>
+      </div>
+    </section>
+
+    <section id="confirmNew" class="screen veil" role="dialog" aria-modal="true"
+      aria-labelledby="confirmHeading" aria-describedby="confirmCopy" hidden>
+      <div class="confirmDeck">
+        <p class="menuEyebrow"><i aria-hidden="true"></i> Nowa gra</p>
+        <h2 id="confirmHeading">Zastąpić zapis?</h2>
+        <p id="confirmCopy">Nowa gra zastąpi poprzedni punkt zapisu w tej przeglądarce.</p>
+        <div class="confirmActions">
+          <button id="confirmNewCancel" class="titleChoice" data-action="cancelNew" type="button">Anuluj</button>
+          <button id="confirmNewAccept" class="titleChoice" data-action="confirmNew" type="button">Zastąp zapis</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="comic" class="screen" aria-label="Manga: Ostatni sygnał" hidden>
+      <div class="pageTop">
+        <p class="folio" id="folio" aria-live="polite">Strona 1 z 2</p>
+        <div class="readerTools">
+          <button id="transcriptToggle" class="quiet" aria-expanded="false" aria-controls="transcriptPanel">Tekst strony</button>
+          <button id="skip" class="quiet" data-action="skip">Pomiń mangę</button>
+        </div>
+      </div>
+      <div id="readerScroll" tabindex="0" role="region" aria-label="Plansza komiksu">
+        <div class="page">
+          <figure class="pageArt">
+            <img id="comicImg" src="assets/prolog-manga-01.webp" width="1024" height="1536" draggable="false" alt="">
+            <div id="bubbleLayer" aria-hidden="true"></div>
+          </figure>
+          <section id="transcriptPanel" hidden aria-labelledby="transcriptHeading">
+            <h2 id="transcriptHeading" tabindex="-1">Tekst strony</h2>
+            <ol id="transcriptList"></ol>
+          </section>
+        </div>
+      </div>
+      <div class="pageNav">
+        <button id="back" class="quiet" data-action="back">Wróć</button>
+        <button id="next" class="primary" data-action="next">Następna strona</button>
+      </div>
+    </section>
+
+    <section id="play" class="screen" aria-label="Wyprawa" hidden>
+      <div class="playTop">
+        <div class="goal" role="status">
+          <svg aria-hidden="true"><use href="#marker"/></svg>
+          <span id="objective"></span>
+        </div>
+        <div id="wardenBar" hidden><span id="wardenName"></span><i id="wardenLife"></i></div>
+        <div id="combatHUD" hidden>
+          <div class="combatReadout">
+            <span id="hunter" class="combatName">Leon · ranga E</span>
+            <span id="healthText" aria-hidden="true"></span>
+          </div>
+          <div id="health" role="meter" aria-label="Życie Leona" aria-valuemin="0">
+            <i id="healthFill"></i>
+          </div>
+          <p id="zoneLabel" hidden></p>
+          <p id="enemyCount" class="combatCount" role="status"></p>
+        </div>
+        <button class="round" data-action="pause" id="pauseButton" aria-label="Pauza">
+          <svg aria-hidden="true"><use href="#bars"/></svg>
+        </button>
+      </div>
+      <div id="waypoint" aria-hidden="true" hidden><svg><use href="#marker"/></svg></div>
+      <div class="controls">
+        <div id="joystick" role="group" aria-label="Drążek ruchu. Przeciągnij, aby iść."><i></i></div>
+        <p id="movementHint" aria-hidden="true"></p>
+        <button data-action="interact" id="interact" class="primary" hidden>
+          <kbd data-kind="interact">E</kbd>
+          <svg aria-hidden="true"><use href="#talk"/></svg><span></span>
+        </button>
+        <div id="combatControls" hidden>
+          <button class="combatBtn" id="shadowButton" type="button" aria-label="Przyzwij cień" hidden>Cień</button>
+          <button class="combatBtn" id="pulseButton" type="button" aria-label="Impuls" hidden>Impuls</button>
+          <button class="combatBtn" id="dashButton" type="button" aria-label="Unik">
+            <svg aria-hidden="true"><use href="#dashIcon"/></svg><span>Unik</span>
+            <i id="dashRefill" aria-hidden="true"></i>
+          </button>
+          <button class="combatBtn" id="attackButton" type="button" aria-label="Cięcie">
+            <svg aria-hidden="true"><use href="#slashIcon"/></svg><span>Cięcie</span>
+          </button>
+        </div>
+        <p id="combatKeys" hidden></p>
+      </div>
+      <p class="caption" id="caption" role="status" hidden></p>
+      <aside class="tutorialPanel" id="tutorialPanel" aria-label="Samouczek" hidden>
+        <div class="tutorialHeader">
+          <span id="tutorialCount"></span>
+          <button type="button" class="quiet" id="skipTutorial" data-action="skipTutorial" aria-label="Pomiń samouczek">
+            Pomiń <kbd id="tutorialSkipKey" aria-hidden="true"></kbd>
+          </button>
+        </div>
+        <div class="tutorialCopy" role="status" aria-atomic="true">
+          <strong id="tutorialTask"></strong>
+          <p id="tutorialKeys"></p>
+        </div>
+        <div class="tutorialDemo" id="tutorialDemo" aria-hidden="true" hidden>
+          <svg class="demoArrow"><use href="#tutorialArrow"/></svg><span id="tutorialCaps"></span>
+        </div>
+      </aside>
+      <span id="tutorialPointer" class="tutorialPointer" aria-hidden="true" hidden>
+        <svg><use href="#tutorialArrow"/></svg>
+      </span>
+      <p class="arenaHint" id="arenaHint" role="status" hidden></p>
+      <p class="counterCue" id="counterCue" role="status" hidden></p>
+    </section>
+
+    <section class="screen" id="dialogue" aria-label="Rozmowa" hidden>
+      <button id="advance" data-action="next">
+        <span class="speech" aria-live="polite" aria-atomic="true">
+          <b id="speaker"></b><span id="line"></span>
+        </span>
+        <span class="advanceCue"><kbd data-kind="accept">Enter</kbd><span id="advanceLabel">Dalej</span></span>
+      </button>
+    </section>
+
+    <section class="screen veil" id="pause" aria-labelledby="paused" hidden>
+      <div class="pauseBody">
+        <h2 id="paused">Pauza</h2>
+        <p id="loadout" hidden></p><p class="guide" id="guide"></p>
+        <div class="pauseActions">
+          <button class="primary" id="resume" data-action="resume">Wróć do gry</button>
+          <button class="quiet sound" id="soundPause" data-action="mute">
+            <svg aria-hidden="true"><use href="#volume"/></svg><span>Wycisz dźwięk</span>
+          </button>
+          <button id="pauseAtlas" data-action="atlas" class="quiet" hidden>Mapa Bram</button>
+          <button class="quiet" id="replay" data-action="replay">Menu główne</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="death" class="screen veil combatOutcome" aria-labelledby="deathHeading" hidden>
+      <div class="ending">
+        <p class="eyebrow">Przegrana</p>
+        <h2 id="deathHeading">Leon upadł</h2>
+        <p class="combatTip">Uskocz, gdy wróg szykuje cios. Atakuj, gdy odsłoni się po zamachu.</p>
+        <div class="endingActions">
+          <button data-action="retry" id="retry" class="primary">Spróbuj ponownie</button>
+          <button id="deadAtlas" data-action="atlas" class="quiet" hidden>Mapa Bram</button>
+          <button data-action="replay" id="deathExit" class="quiet">Menu główne</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="victory" class="screen veil combatOutcome" aria-labelledby="victoryHeading" hidden>
+      <div id="atlas" hidden>
+        <header><h2>Mapa Bram</h2><strong id="atlasLevel"></strong><button class="quiet" data-action="menu" id="atlasExit">Menu</button></header>
+        <div class="parchment">
+        <svg viewBox="0 0 1000 562" preserveAspectRatio="none" aria-hidden="true"><path d="M150 377 Q270 280 440 247 L220 157 M390 438 Q510 399 440 247 Q527 132 640 124 Q775 100 870 225 Q806 303 670 365 Q565 361 440 247"/></svg>
+        <button id="pin0" data-action="boss" style="left:39%;top:78%"></button><button id="pin1" data-action="lift" style="left:15%;top:67%"></button><button id="pin2" data-action="flood" style="left:22%;top:28%"></button><button id="pin3" data-action="belfry" style="left:44%;top:44%"></button><button id="pin4" data-action="vault" style="left:64%;top:22%"></button><button id="pin5" data-action="rescue" style="left:67%;top:65%"></button><button id="pin6" data-action="heart" style="left:87%;top:40%"></button>
+        </div>
+        <p id="atlasHelp"></p>
+      </div>
+      <div class="ending" id="storyCard">
+        <div id="epilogue" role="img" aria-label="Pola w ramionach Renaty. Leon uśmiecha się przy radiu." hidden></div>
+        <p id="chapterLabel" class="eyebrow">Zwycięstwo</p>
+        <h2 id="victoryHeading">Przejście oczyszczone</h2>
+        <p class="combatTip" id="victoryText">Leon przetrwał starcie.</p>
+        <div id="attributes" hidden>
+          <button class="quiet" id="power" data-action="power"></button>
+          <button class="quiet" id="life" data-action="life"></button>
+          <button class="quiet" id="agility" data-action="agility"></button>
+        </div>
+        <button data-action="continue" id="leaveArena" class="primary">Dalej</button>
+        <button data-action="waves" id="waves" class="quiet" hidden>Wieża bez końca</button>
+        <button data-action="challenge" id="challenge" class="quiet" hidden>Rewanż • tryb trudny</button>
+        <button data-action="replay" id="chapterMenu" class="quiet">Menu główne</button>
+      </div>
+    </section>
+  </main>
+  <noscript>Włącz JavaScript, aby przeczytać prolog i zagrać.</noscript>
+</body>
+</html>

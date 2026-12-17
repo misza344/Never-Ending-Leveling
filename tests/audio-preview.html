@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Never-Ending Leveling · lokalny test audio</title>
+<style>
+*{box-sizing:border-box}
+body{font:14px/1.3 system-ui;margin:0;padding:8px;background:#151a25;color:#eef4fb}
+header{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+button{border:0;border-radius:4px;background:#e3e5ed;color:#1a2437;padding:9px 12px;font:inherit}
+button:disabled{opacity:.45}
+#preflight{margin:4px 0}
+#log{white-space:pre-wrap;overflow:auto;max-height:8em;margin:6px 0}
+#log.fail,#preflight[data-state=fail]{color:#ffb4a2}
+#log.pass,#preflight[data-state=ready]{color:#b8f0d3}
+iframe{display:block;border:1px solid #53607d;width:min(900px,100%);height:510px}
+</style>
+</head>
+<body>
+<header>
+<button id="reloadAudio">Odśwież ramkę testu</button>
+<p id="preflight" role="status">Ładowanie podglądu…</p>
+</header>
+<pre id="log" role="status">Kliknij w tytuł w ramce. Test ruszy bez zmiany fokusu.</pre>
+<iframe id="gameFrame" title="Gra do testu audio" allow="gamepad; autoplay"></iframe>
+<script src="audio-preview.js"></script>
+</body>
+</html>

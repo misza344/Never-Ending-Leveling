@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Never-Ending Leveling · lokalny playtest</title>
+<style>
+* { box-sizing:border-box }
+body { background:#101725;color:#eef6ff;font:15px/1.35 system-ui;margin:0 }
+header, #log { padding:5px 10px }
+button, select { margin:2px; padding:6px; border:0;font:inherit;color:#132236;background:#b7d6ef }
+button:disabled, select:disabled { opacity:.5 }
+button:first-child { background:#f7d699 }
+#log { white-space:pre-wrap;max-height:10em;overflow:auto;overflow-wrap:anywhere; margin:0 }
+#log.fail { color:#ffb4a2 }
+#log.pass { color:#a0f1cf }
+iframe { border:0;display:block;position:relative;outline:1px solid #6784a4;margin:0;transform-origin:top left }
+#viewport { width:fit-content }
+</style>
+</head>
+<body>
+<header>
+ <button id="run">Przejdź cały prolog</button>
+ <button id="read">Sprawdź mangę</button>
+ <button id="pixel">Sprawdź pixel art</button>
+ <button id="fight">Sprawdź starcie</button>
+ <button id="tutorial">Sprawdź samouczek</button>
+ <button id="menuCheck">Sprawdź menu i zapis</button>
+ <button id="passageCheck">Sprawdź śluzę i wczytanie v6</button>
+ <select aria-label="Rozmiar i sterowanie" id="preset">
+  <option value="390,844,touch">390 × 844 · dotyk</option>
+  <option value="844,390,touch">844 × 390 · dotyk</option>
+  <option value="1280,720,key">1280 × 720 · klawiatura</option>
+  <option value="1280,720,pad">1280 × 720 · pad</option>
+  <option value="320,568,touch">320 × 568 · dotyk</option>
+  <option value="667,375,touch">667 × 375 · dotyk</option>
+  <option value="1920,1080,key">1920 × 1080 · klawiatura</option>
+ </select>
+ <label><input id="fit" type="checkbox" checked> Dopasuj</label>
+ <button data-stage="title">Tytuł</button><button data-stage="first">Strona 1</button>
+ <button data-stage="second">Strona 2</button><button data-stage="spawn">Początek</button>
+ <button data-stage="text1">Tekst 1</button><button data-stage="text2">Tekst 2</button>
+ <button data-stage="bottom1">Dół 1</button><button data-stage="bottom2">Dół 2</button>
+ <button data-stage="meet">Podejście</button><button data-stage="dialogue">Iwa</button>
+ <button data-stage="pause">Pauza</button><button data-stage="mark">Cel</button>
+ <button data-stage="listen">Znacznik</button><button data-stage="reply">Radio</button>
+ <button data-stage="exit">Po sygnale</button>
+ <button data-fight-stage="entry">Arena</button><button data-fight-stage="warning">Zamach</button>
+ <button data-fight-stage="counter">Kontra</button>
+</header>
+<pre id="log" role="status">Wyłącznie lokalnie · symulowane wejścia · gra w ramce</pre>
+<div id="viewport"><iframe title="Gra testowa" width="390" height="844" id="gameFrame" allow="gamepad;autoplay"></iframe></div>
+<script src="playtest.js"></script>
+</body>
+</html>
